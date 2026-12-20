@@ -80,6 +80,19 @@ button,input{font:inherit;color:inherit}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;max-width:90%;text-align:center}
 footer{text-align:center;font-size:11px;color:var(--tx2);padding:20px 0 calc(16px + env(safe-area-inset-bottom));line-height:1.7}
 .hidden{display:none!important}
+.sub{font-size:12px;color:var(--tx2);margin-top:1px}
+.te{background:var(--teal-l);color:var(--teal)}
+.qty{display:flex;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--bd);border-radius:20px;padding:2px;flex-shrink:0}
+.qty button{width:30px;height:30px;border:0;border-radius:50%;background:var(--card);cursor:pointer;font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center}
+.qty button.off{opacity:.35}
+.qty b{min-width:24px;text-align:center;font-size:14px}
+.fld{display:block;font-size:12px;color:var(--tx2);margin:10px 0 3px}
+.inp{width:100%;border:1px solid var(--bd);background:var(--bg);border-radius:8px;padding:9px 10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}
+.chk input{width:18px;height:18px}
+.hid{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px dashed var(--bd);border-radius:10px;margin-bottom:6px;color:var(--tx2)}
+.hid span{flex:1;text-decoration:line-through}
 svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
@@ -91,7 +104,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
   <button class="ibtn hidden" id="outBtn" aria-label="Log keluar"><svg class="i" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg></button>
 </header>
 <main class="wrap" id="app"><div class="spin"></div></main>
-<footer>SiapSekolah . v1.0 . 20 Dis 2026 . ©2026<br>Developed by FaridAssamani</footer>
+<footer>SiapSekolah . v1.2 . 20 Dis 2026 . ©2026<br>Developed by FaridAssamani</footer>
 <div id="sheetRoot"></div>
 
 <script type="module">
@@ -122,16 +135,16 @@ const KIDS = [
 const CATS = ["Pakaian", "Alat tulis", "Fail & sampul", "Lain-lain", "Tambahan"];
 const LIST = {
   M: [
-    ["m01","Pakaian","Baju sekolah (3 helai)",90],["m02","Pakaian","Seluar/kain sekolah (2)",70],["m03","Pakaian","Kasut sekolah",35],["m04","Pakaian","Stokin (3 pasang)",15],["m05","Pakaian","Tali leher",10],["m06","Pakaian","Lencana",5],["m07","Pakaian","Tali pinggang",12],["m08","Pakaian","Tudung/songkok",20],["m09","Pakaian","Baju kokurikulum/beruniform",60],["m10","Pakaian","Baju sukan",30],["m11","Pakaian","Baju rumah sukan",25],
-    ["m20","Alat tulis","Pen",10],["m21","Alat tulis","Pensel mekanikal & isi",10],["m22","Alat tulis","Pemadam",3],["m23","Alat tulis","Correction tape",5],["m24","Alat tulis","Pembaris 30cm",3],["m25","Alat tulis","Set geometri",12],["m26","Alat tulis","Kalkulator saintifik",60],["m27","Alat tulis","Highlighter (set)",8],["m28","Alat tulis","Kotak pensel",15],
-    ["m40","Fail & sampul","Fail & plastik dokumen",15],["m41","Fail & sampul","Sampul buku plastik",10],["m42","Fail & sampul","Label nama",5],
-    ["m60","Lain-lain","Beg sekolah",80],["m61","Lain-lain","Botol air",20],["m62","Lain-lain","Bekas makanan",15],["m63","Lain-lain","Jam tangan",30]
+    ["m01","Pakaian","Baju sekolah",30,"helai"],["m02","Pakaian","Seluar/kain sekolah",35,"helai"],["m03","Pakaian","Kasut sekolah",35,"pasang"],["m04","Pakaian","Stokin",5,"pasang"],["m05","Pakaian","Tali leher",10,"batang"],["m06","Pakaian","Lencana",5,"biji"],["m07","Pakaian","Tali pinggang",12,"batang"],["m08","Pakaian","Tudung/songkok",20,""],["m09","Pakaian","Baju kokurikulum/beruniform",60,"helai"],["m10","Pakaian","Baju sukan",30,"helai"],["m11","Pakaian","Baju rumah sukan",25,"helai"],
+    ["m20","Alat tulis","Pen",10,""],["m21","Alat tulis","Pensel mekanikal & isi",10,""],["m22","Alat tulis","Pemadam",3,"biji"],["m23","Alat tulis","Correction tape",5,"biji"],["m24","Alat tulis","Pembaris 30cm",3,"batang"],["m25","Alat tulis","Set geometri",12,"set"],["m26","Alat tulis","Kalkulator saintifik",60,"biji"],["m27","Alat tulis","Highlighter",8,"set"],["m28","Alat tulis","Kotak pensel",15,"biji"],
+    ["m40","Fail & sampul","Fail & plastik dokumen",15,""],["m41","Fail & sampul","Sampul buku plastik",10,""],["m42","Fail & sampul","Label nama",5,""],
+    ["m60","Lain-lain","Beg sekolah",80,"biji"],["m61","Lain-lain","Botol air",20,"biji"],["m62","Lain-lain","Bekas makanan",15,"biji"],["m63","Lain-lain","Jam tangan",30,"biji"]
   ],
   R: [
-    ["r01","Pakaian","Baju sekolah (3 helai)",75],["r02","Pakaian","Seluar/kain sekolah (2)",55],["r03","Pakaian","Kasut sekolah",30],["r04","Pakaian","Stokin (3 pasang)",12],["r05","Pakaian","Tali leher",8],["r06","Pakaian","Lencana",5],["r07","Pakaian","Songkok/tudung",20],["r08","Pakaian","Baju sukan",25],["r09","Pakaian","Baju rumah sukan",20],["r10","Pakaian","Baju pengakap/PBSM",50],
-    ["r20","Alat tulis","Pensel 2B (1 kotak)",8],["r21","Alat tulis","Pemadam",2],["r22","Alat tulis","Pengasah",3],["r23","Alat tulis","Pembaris 15cm",2],["r24","Alat tulis","Pensel warna/krayon",12],["r25","Alat tulis","Gunting",4],["r26","Alat tulis","Gam",3],["r27","Alat tulis","Kotak pensel",12],
-    ["r40","Fail & sampul","Sampul buku plastik",10],["r41","Fail & sampul","Label nama",5],
-    ["r60","Lain-lain","Beg sekolah",60],["r61","Lain-lain","Botol air",15],["r62","Lain-lain","Bekas makanan",12]
+    ["r01","Pakaian","Baju sekolah",25,"helai"],["r02","Pakaian","Seluar/kain sekolah",27.5,"helai"],["r03","Pakaian","Kasut sekolah",30,"pasang"],["r04","Pakaian","Stokin",4,"pasang"],["r05","Pakaian","Tali leher",8,"batang"],["r06","Pakaian","Lencana",5,"biji"],["r07","Pakaian","Songkok/tudung",20,""],["r08","Pakaian","Baju sukan",25,"helai"],["r09","Pakaian","Baju rumah sukan",20,"helai"],["r10","Pakaian","Baju pengakap/PBSM",50,"helai"],
+    ["r20","Alat tulis","Pensel 2B",8,"kotak"],["r21","Alat tulis","Pemadam",2,"biji"],["r22","Alat tulis","Pengasah",3,"biji"],["r23","Alat tulis","Pembaris 15cm",2,"batang"],["r24","Alat tulis","Pensel warna/krayon",12,"kotak"],["r25","Alat tulis","Gunting",4,"biji"],["r26","Alat tulis","Gam",3,"botol"],["r27","Alat tulis","Kotak pensel",12,"biji"],
+    ["r40","Fail & sampul","Sampul buku plastik",10,""],["r41","Fail & sampul","Label nama",5,""],
+    ["r60","Lain-lain","Beg sekolah",60,"biji"],["r61","Lain-lain","Botol air",15,"biji"],["r62","Lain-lain","Bekas makanan",12,"biji"]
   ]
 };
 
@@ -145,6 +158,7 @@ const IC = {
   trash: '<svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   edit: '<svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>',
   undo: '<svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',
+  eyeoff: '<svg class="i" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4 9.5 6a14 14 0 0 1-2.6 3.4M6.5 7.6C4.6 9 3.3 10.8 2.5 12c1 2 4.5 6 9.5 6 1.5 0 2.8-.3 4-.9M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',
   plus: '<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'
 };
 
@@ -163,38 +177,64 @@ const kidOf = id => KIDS.find(k => k.id === id);
 const findItem = (kid, id) => itemsOf(kid).find(x => x.id === id);
 
 function itemsOf(kid) {
-  const k = kidOf(kid), d = data[kid] || {}, st = d.status || {}, pr = d.price || {}, cu = d.custom || {};
-  const base = LIST[k.lvl].map(([id, c, n, p]) => ({ id, c, n, p: pr[id] ?? p, s: st[id] || "", by: "" }));
+  const k = kidOf(kid), d = data[kid] || {}, st = d.status || {}, pr = d.price || {}, cu = d.custom || {}, qt = d.qty || {}, ed = d.edit || {}, hd = d.hide || {};
+  const base = LIST[k.lvl].map(([id, c, n, p, u]) => ({ id, c, n: ed[id]?.n || n, u: ed[id] ? (ed[id].u ?? u) : u, p: pr[id] ?? p, q: qt[id] || 1, s: st[id] || "", by: "", h: !!hd[id], ed: !!(ed[id] || pr[id] != null) }));
   const extra = Object.entries(cu).sort((a, b) => (a[1].t || 0) - (b[1].t || 0))
-    .map(([id, x]) => ({ id, c: "Tambahan", n: x.n, p: pr[id] ?? x.p ?? 0, s: st[id] || "", by: x.by }));
+    .map(([id, x]) => ({ id, c: "Tambahan", n: x.n, u: x.u || "", p: pr[id] ?? x.p ?? 0, q: qt[id] || 1, s: st[id] || "", by: x.by, h: false, ed: false }));
   return base.concat(extra);
 }
+const live = kid => itemsOf(kid).filter(i => !i.h);
+const lineTotal = i => (+i.p || 0) * (i.q || 1);
 function sum(kid) {
-  const its = itemsOf(kid).filter(i => i.s);
+  const its = live(kid).filter(i => i.s);
   const need = its.filter(i => i.s === "need");
-  return { all: its.length, got: its.length - need.length, need: need.length, baki: need.reduce((a, i) => a + (+i.p || 0), 0), total: its.reduce((a, i) => a + (+i.p || 0), 0) };
+  return { all: its.length, got: its.length - need.length, need: need.length, baki: need.reduce((a, i) => a + lineTotal(i), 0), total: its.reduce((a, i) => a + lineTotal(i), 0) };
 }
 
 async function write(kid, fn) {
   try { await fn(ref(kid)); } catch (e) { console.error(e); toast("Gagal simpan. Semak internet dan cuba lagi."); }
 }
-const setStatus = (kid, id, v) => write(kid, r => v ? setDoc(r, { status: { [id]: v } }, { merge: true }) : updateDoc(r, { ["status." + id]: deleteField() }));
-const setPrice = (kid, id, p) => write(kid, r => setDoc(r, { price: { [id]: p } }, { merge: true }));
+const setStatus = (kid, id, v) => write(kid, r => v ? setDoc(r, { status: { [id]: v } }, { merge: true }) : setDoc(r, { status: { [id]: deleteField() } }, { merge: true }));
+const setQty = (kid, id, q) => write(kid, r => setDoc(r, { qty: { [id]: q > 1 ? q : deleteField() } }, { merge: true }));
+const setHide = (kid, id, v) => write(kid, r => setDoc(r, { hide: { [id]: v ? true : deleteField() } }, { merge: true }));
 const addCustom = (kid, n, p, by) => {
   const id = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   return write(kid, r => setDoc(r, { custom: { [id]: { n, p, by, t: Date.now() } }, status: { [id]: "need" } }, { merge: true }));
 };
-const delCustom = (kid, id) => write(kid, r => updateDoc(r, { ["custom." + id]: deleteField(), ["status." + id]: deleteField(), ["price." + id]: deleteField() }));
+const delCustom = (kid, id) => write(kid, r => updateDoc(r, { ["custom." + id]: deleteField(), ["status." + id]: deleteField(), ["price." + id]: deleteField(), ["qty." + id]: deleteField() }));
+function applyEdit(kid, id, v) {
+  const qv = v.q > 1 ? v.q : deleteField();
+  if (id.startsWith("c")) return write(kid, r => setDoc(r, { custom: { [id]: { n: v.n, u: v.u, p: v.p } }, price: { [id]: deleteField() }, qty: { [id]: qv } }, { merge: true }));
+  const d = LIST[kidOf(kid).lvl].find(x => x[0] === id);
+  return write(kid, r => setDoc(r, {
+    edit: { [id]: (v.n !== d[2] || v.u !== d[4]) ? { n: v.n, u: v.u } : deleteField() },
+    price: { [id]: v.p !== d[3] ? v.p : deleteField() },
+    qty: { [id]: qv }
+  }, { merge: true }));
+}
+const resetKid = kid => write(kid, r => {
+  const o = { edit: {}, price: {}, hide: {} };
+  LIST[kidOf(kid).lvl].forEach(x => { o.edit[x[0]] = deleteField(); o.price[x[0]] = deleteField(); o.hide[x[0]] = deleteField(); });
+  return setDoc(r, o, { merge: true });
+});
 
 /* ---------- paparan ---------- */
 function rowHTML(kid, i, o) {
-  const tag = i.by === "a" ? '<span class="tg ta">Cadangan anak</span>' : i.by === "p" ? '<span class="tg tp">Ibu bapa</span>' : "";
-  let right = "";
-  if (o.price) right += `<span class="pr">${i.p ? rm(i.p) : "-"}</span>`;
-  if (o.gotLabel && i.s === "got") right += `<span class="pr" style="color:var(--green)">Dah beli</span>`;
+  const tag = i.by === "a" ? '<span class="tg ta">Cadangan anak</span>' : i.by === "p" ? '<span class="tg tp">Ibu bapa</span>' : (o.menu && i.ed ? '<span class="tg te">Diedit</span>' : "");
+  const unit = i.u ? " " + esc(i.u) : "";
+  let sub = "", right = "";
+  if (o.price) {
+    right += `<span class="pr"><b>${i.p ? rm(lineTotal(i)) : "-"}</b></span>`;
+    if (i.p || i.q > 1) sub = `${i.p ? rm(i.p) : "-"} × ${i.q}${unit}`;
+  }
+  if (o.qty && i.s === "need") {
+    if (i.u) sub = esc(i.u);
+    right += `<div class="qty"><button class="${i.q <= 1 ? "off" : ""}" data-act="qm" data-kid="${kid}" data-id="${i.id}" aria-label="Kurangkan">−</button><b>${i.q}</b><button data-act="qp" data-kid="${kid}" data-id="${i.id}" aria-label="Tambah">+</button></div>`;
+  }
+  if (o.gotLabel && i.s === "got") right += `<span class="pr" style="color:var(--green)">Dah beli${i.q > 1 ? " ×" + i.q : ""}</span>`;
   if (o.menu) right += `<button class="more" data-act="menu" data-kid="${kid}" data-id="${i.id}" aria-label="Pilihan">${IC.dots}</button>`;
   if (o.kidDel && i.by === "a" && i.s !== "got") right += `<button class="more" data-act="kdel" data-kid="${kid}" data-id="${i.id}" aria-label="Padam">${IC.trash}</button>`;
-  return `<div class="it ${i.s}" data-act="${o.act}" data-kid="${kid}" data-id="${i.id}"><div class="bx">${i.s ? IC.check : ""}</div><div class="nm">${esc(i.n)}${tag}</div>${right}</div>`;
+  return `<div class="it ${i.s}" data-act="${o.act}" data-kid="${kid}" data-id="${i.id}"><div class="bx">${i.s ? IC.check : ""}</div><div class="nm">${esc(i.n)}${tag}${sub ? `<div class="sub">${sub}</div>` : ""}</div>${right}</div>`;
 }
 function grouped(kid, list, o) {
   let h = "";
@@ -218,15 +258,15 @@ function render() {
 }
 
 function kidView(kid) {
-  const k = kidOf(kid), s = sum(kid), its = itemsOf(kid);
+  const k = kidOf(kid), s = sum(kid), its = live(kid);
   const pct = s.all ? Math.round(s.got / s.all * 100) : 0;
   return `
   <div class="stats">
     <div class="stat"><small>Perlu beli</small><b>${s.need}</b></div>
     <div class="stat"><small>Dah dibeli</small><b>${s.got}</b><div class="bar"><i style="width:${pct}%"></i></div></div>
   </div>
-  <p class="hint">Tekan barang yang <b>perlu dibeli</b> untuk ${esc(k.kelas)}. Tekan sekali lagi untuk batal.</p>
-  ${grouped(kid, its, { act: "ktick", gotLabel: true, kidDel: true })}
+  <p class="hint">Tekan barang yang <b>perlu dibeli</b> untuk ${esc(k.kelas)}. Tekan sekali lagi untuk batal. Guna + dan − untuk tukar bilangan.</p>
+  ${grouped(kid, its, { act: "ktick", gotLabel: true, kidDel: true, qty: true })}
   <div class="add">
     <h4>Cadang barang lain</h4>
     <div class="row"><input id="addName" placeholder="Nama barang" maxlength="60"><button class="pbtn" data-act="kadd" data-kid="${kid}" aria-label="Tambah">${IC.plus}</button></div>
@@ -248,15 +288,15 @@ function allView() {
   let h = `<div class="stats"><div class="stat"><small>Belum beli (semua)</small><b>${tn}</b></div><div class="stat"><small>Baki anggaran</small><b>${rm(tb)}</b></div></div><div class="stats">${cards}</div>`;
   let list = "";
   for (const k of KIDS) {
-    const need = itemsOf(k.id).filter(i => i.s === "need");
-    if (need.length) list += `<div class="kidhead"><span>${k.name} · ${k.kelas}</span><span>${rm(need.reduce((a, i) => a + (+i.p || 0), 0))}</span></div>` + need.map(i => rowHTML(k.id, i, { act: "ptick", price: true, menu: true })).join("");
+    const need = live(k.id).filter(i => i.s === "need");
+    if (need.length) list += `<div class="kidhead"><span>${k.name} · ${k.kelas}</span><span>${rm(need.reduce((a, i) => a + lineTotal(i), 0))}</span></div>` + need.map(i => rowHTML(k.id, i, { act: "ptick", price: true, menu: true })).join("");
   }
   h += list ? `<p class="hint">Senarai belum beli. Tekan item bila dah beli.</p>${list}` : `<div class="empty">Tiada barang yang perlu dibeli buat masa ni.${tg ? " Semua dah dibeli." : " Tunggu anak-anak tanda senarai mereka."}</div>`;
   return h;
 }
 
 function parentKidView(kid) {
-  const k = kidOf(kid), s = sum(kid), its = itemsOf(kid);
+  const k = kidOf(kid), s = sum(kid), its = live(kid);
   let h = `<div class="stats"><div class="stat"><small>Belum beli</small><b>${s.need} / ${s.all}</b></div><div class="stat"><small>Baki anggaran</small><b>${rm(s.baki)}</b><small>Jumlah ${rm(s.total)}</small></div></div>`;
   h += `<div class="seg"><button class="${view.mode === "beli" ? "on" : ""}" data-act="mode" data-mode="beli">Senarai beli</button><button class="${view.mode === "penuh" ? "on" : ""}" data-act="mode" data-mode="penuh">Senarai penuh</button></div>`;
   if (view.mode === "beli") {
@@ -265,9 +305,12 @@ function parentKidView(kid) {
   } else {
     h += `<p class="hint">Tanda bagi pihak ${k.name}. Tekan untuk masuk atau keluarkan dari senarai beli.</p>` + grouped(kid, its, { act: "pfull", price: true, menu: true });
   }
+  const hid = itemsOf(kid).filter(i => i.h);
+  if (view.mode === "penuh" && hid.length) h += `<div class="cat">Disembunyikan</div>` + hid.map(i => `<div class="hid"><span>${esc(i.n)}</span><button class="gbtn" data-act="unhide" data-kid="${kid}" data-id="${i.id}">Pulihkan</button></div>`).join("");
   h += `<div class="add"><h4>Tambah barang untuk ${k.name}</h4>
     <div class="row"><input id="addName" placeholder="Nama barang" maxlength="60"><input id="addRm" class="rm" type="number" inputmode="decimal" min="0" step="0.1" placeholder="RM"><button class="pbtn" data-act="padd" data-kid="${kid}" aria-label="Tambah">${IC.plus}</button></div>
     <div class="err" id="addErr"></div></div>`;
+  if (view.mode === "penuh") h += `<button class="gbtn" style="width:100%;margin-top:14px" data-act="askreset" data-kid="${kid}">Reset barang default ke asal</button>`;
   return h;
 }
 
@@ -279,16 +322,40 @@ function sheet(title, sub, body) {
 }
 function openMenu(kid, id) {
   const i = findItem(kid, id); if (!i) return;
-  sheet(esc(i.n), `${esc(kidOf(kid).name)} · ${i.p ? rm(i.p) : "Tiada harga"}`,
-    `<button class="sbtn" data-act="editp" data-kid="${kid}" data-id="${id}">${IC.edit} Ubah harga</button>
+  const cust = id.startsWith("c");
+  sheet(esc(i.n), `${esc(kidOf(kid).name)} · ${i.p ? rm(i.p) + " × " + i.q + (i.u ? " " + esc(i.u) : "") : "Tiada harga"}`,
+    `<button class="sbtn" data-act="editp" data-kid="${kid}" data-id="${id}">${IC.edit} Edit barang</button>
      ${i.s ? `<button class="sbtn" data-act="unlist" data-kid="${kid}" data-id="${id}">${IC.undo} Keluarkan dari senarai beli</button>` : ""}
-     ${id.startsWith("c") ? `<button class="sbtn dng" data-act="askdel" data-kid="${kid}" data-id="${id}">${IC.trash} Padam item ini</button>` : ""}
+     ${cust ? `<button class="sbtn dng" data-act="askdel" data-kid="${kid}" data-id="${id}">${IC.trash} Padam item ini</button>` : `<button class="sbtn" data-act="hideit" data-kid="${kid}" data-id="${id}">${IC.eyeoff} Sembunyi (tak perlu beli)</button>`}
      <button class="sbtn" data-act="close">Tutup</button>`);
 }
-function showPrice(kid, id) {
-  const i = findItem(kid, id);
-  $("#sheetBody").innerHTML = `<div class="row" style="margin:6px 0 4px"><input id="newRm" type="number" inputmode="decimal" min="0" step="0.1" value="${i.p || ""}" placeholder="RM"><button class="pbtn" data-act="savep" data-kid="${kid}" data-id="${id}">Simpan</button></div><div class="err" id="pErr"></div><button class="sbtn" data-act="close" style="margin-top:8px">Batal</button>`;
-  setTimeout(() => $("#newRm")?.focus(), 50);
+function showEdit(kid, id) {
+  const i = findItem(kid, id), cust = id.startsWith("c"), lv = kidOf(kid).lvl === "M" ? "Menengah" : "Rendah";
+  $("#sheetBody").innerHTML = `
+    <label class="fld" for="eN">Nama barang</label><input class="inp" id="eN" maxlength="60" value="${esc(i.n)}">
+    <div class="g2"><div><label class="fld" for="eQ">Kuantiti</label><input class="inp" id="eQ" type="number" inputmode="numeric" min="1" max="99" value="${i.q}"></div>
+    <div><label class="fld" for="eU">Unit</label><input class="inp" id="eU" maxlength="12" value="${esc(i.u)}" placeholder="cth: helai"></div></div>
+    <label class="fld" for="eP">Harga seunit (RM)</label><input class="inp" id="eP" type="number" inputmode="decimal" min="0" step="0.1" value="${i.p || ""}">
+    ${cust ? "" : `<label class="chk"><input type="checkbox" id="eAll"> Guna juga untuk semua anak ${lv}</label><div class="hint" style="margin:2px 0 0 26px">Nama, unit, harga dan kuantiti disamakan.</div>`}
+    <div class="err" id="eErr"></div>
+    <div class="row" style="margin-top:12px"><button class="gbtn" style="flex:1" data-act="close">Batal</button><button class="pbtn" style="flex:1" data-act="savee" data-kid="${kid}" data-id="${id}">Simpan</button></div>`;
+  setTimeout(() => $("#eN")?.focus(), 50);
+}
+function saveEdit(kid, id) {
+  const n = $("#eN").value.trim(), u = $("#eU").value.trim(), q = parseInt($("#eQ").value, 10), pv = $("#eP").value.trim(), p = pv === "" ? 0 : parseFloat(pv);
+  const err = m => { $("#eErr").textContent = m; };
+  if (!n) return err("Tulis nama barang");
+  if (!(q >= 1 && q <= 99)) return err("Kuantiti mesti antara 1 hingga 99");
+  if (isNaN(p) || p < 0) return err("Harga tak betul");
+  const pr = Math.round(p * 100) / 100;
+  const targets = $("#eAll")?.checked ? KIDS.filter(k => k.lvl === kidOf(kid).lvl).map(k => k.id) : [kid];
+  targets.forEach(t => applyEdit(t, id, { n, u, q, p: pr }));
+  closeSheet(); toast(targets.length > 1 ? "Disimpan untuk " + targets.length + " anak" : "Barang dikemas kini");
+}
+function askReset(kid) {
+  sheet("Reset barang default", esc(kidOf(kid).name),
+    `<p style="color:var(--red);font-size:14px;margin:4px 0 12px">Nama, unit, harga dan barang yang disembunyikan akan dikembalikan ke asal. Tanda dan kuantiti kekal. Barang tambahan tak terjejas.</p>
+     <div class="row"><button class="gbtn" style="flex:1" data-act="close">Batal</button><button class="pbtn" style="flex:1;background:#A32D2D" data-act="doreset" data-kid="${kid}">Ya, reset</button></div>`);
 }
 function askDel(kid, id) {
   const i = findItem(kid, id);
@@ -331,12 +398,17 @@ document.addEventListener("click", e => {
       addCustom(kid, n, isNaN(p) ? 0 : Math.round(p * 100) / 100, "p"); toast("Barang ditambah"); break;
     }
     case "menu": openMenu(kid, id); break;
-    case "editp": showPrice(kid, id); break;
-    case "savep": {
-      const v = parseFloat($("#newRm").value);
-      if (isNaN(v) || v < 0) { $("#pErr").textContent = "Masukkan harga yang betul"; return; }
-      setPrice(kid, id, Math.round(v * 100) / 100); closeSheet(); toast("Harga dikemas kini"); break;
+    case "qm": case "qp": {
+      const i = findItem(kid, id); if (!i || (me.role === "kid" && i.s === "got")) return;
+      const n = act === "qp" ? Math.min(99, i.q + 1) : Math.max(1, i.q - 1);
+      if (n !== i.q) setQty(kid, id, n); break;
     }
+    case "editp": showEdit(kid, id); break;
+    case "savee": saveEdit(kid, id); break;
+    case "hideit": setHide(kid, id, true); closeSheet(); toast("Disembunyikan. Boleh pulihkan dalam Senarai penuh."); break;
+    case "unhide": setHide(kid, id, false); toast("Dipulihkan"); break;
+    case "askreset": askReset(kid); break;
+    case "doreset": resetKid(kid); closeSheet(); toast("Barang default dikembalikan ke asal"); break;
     case "unlist": setStatus(kid, id, null); closeSheet(); break;
     case "askdel": askDel(kid, id); break;
     case "dodel": delCustom(kid, id); closeSheet(); toast("Item dipadam"); break;
@@ -349,11 +421,11 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("input", e => {
   if (e.target.id === "addName" || e.target.id === "addRm") { const er = $("#addErr"); if (er) er.textContent = ""; }
-  if (e.target.id === "newRm") { const er = $("#pErr"); if (er) er.textContent = ""; }
+  if (e.target.closest("#sheetBody")) { const er = $("#eErr"); if (er) er.textContent = ""; }
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Enter" && (e.target.id === "addName" || e.target.id === "addRm")) document.querySelector('[data-act="kadd"],[data-act="padd"]')?.click();
-  if (e.key === "Enter" && e.target.id === "newRm") document.querySelector('[data-act="savep"]')?.click();
+  if (e.key === "Enter" && e.target.closest("#sheetBody") && e.target.tagName === "INPUT" && e.target.type !== "checkbox") document.querySelector('[data-act="savee"]')?.click();
 });
 
 /* ---------- log masuk ---------- */
