@@ -93,6 +93,15 @@ footer{text-align:center;font-size:11px;color:var(--tx2);padding:20px 0 calc(16p
 .chk input{width:18px;height:18px}
 .hid{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px dashed var(--bd);border-radius:10px;margin-bottom:6px;color:var(--tx2)}
 .hid span{flex:1;text-decoration:line-through}
+.gp{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.gh{display:flex;align-items:center;gap:8px;padding:10px 12px}
+.gh .t{flex:1;font-weight:600}.gh .t small{display:block;font-weight:400;font-size:12px;color:var(--tx2)}
+.gh .gp2{font-weight:600;font-size:14px}
+.ln{display:flex;align-items:center;gap:10px;padding:9px 12px 9px 14px;border-top:1px solid var(--bd);font-size:14px;cursor:pointer;user-select:none}
+.ln .nm{flex:1}.ln .q{color:var(--tx2);font-size:13px;white-space:nowrap}
+.ln.d .bx{background:var(--green);border-color:var(--green)}
+.ln.d .nm,.ln.d .q{text-decoration:line-through;color:var(--tx2)}
+.wabtn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:600;cursor:pointer;margin-top:12px}
 svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
@@ -104,7 +113,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke
   <button class="ibtn hidden" id="outBtn" aria-label="Log keluar"><svg class="i" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg></button>
 </header>
 <main class="wrap" id="app"><div class="spin"></div></main>
-<footer>SiapSekolah . v1.2 . 20 Dis 2026 . ©2026<br>Developed by FaridAssamani</footer>
+<footer>SiapSekolah . v1.3 . 20 Dis 2026 . ©2026<br>Developed by FaridAssamani</footer>
 <div id="sheetRoot"></div>
 
 <script type="module">
@@ -279,19 +288,52 @@ function parentView() {
   return chips + (view.tab === "semua" ? allView() : parentKidView(view.tab));
 }
 
+function groupedNeeds() {
+  const m = new Map();
+  for (const k of KIDS) for (const i of live(k.id)) {
+    if (!i.s) continue;
+    const key = i.n.trim().toLowerCase();
+    if (!m.has(key)) m.set(key, { n: i.n, c: i.c, rows: [] });
+    m.get(key).rows.push({ kid: k, i });
+  }
+  return [...m.values()].sort((a, b) => CATS.indexOf(a.c) - CATS.indexOf(b.c) || a.n.localeCompare(b.n, "ms"));
+}
+function lineHTML(x) {
+  const { kid, i } = x, u = i.u ? " " + esc(i.u) : "";
+  return `<div class="ln ${i.s === "got" ? "d" : ""}" data-act="ptick" data-kid="${kid.id}" data-id="${i.id}"><div class="bx">${i.s ? IC.check : ""}</div><div class="nm">${esc(kid.name)}</div><div class="q">${i.q}${u}${i.p ? " · " + rm(lineTotal(i)) : ""}</div></div>`;
+}
+function shareText() {
+  const gs = groupedNeeds().map(g => ({ g, r: g.rows.filter(x => x.i.s === "need") })).filter(x => x.r.length);
+  if (!gs.length) return "";
+  let tot = 0, t = "*Senarai beli SiapSekolah 2027*\n";
+  for (const { g, r } of gs) {
+    const q = r.reduce((a, x) => a + x.i.q, 0), u = r[0].i.u ? " " + r[0].i.u : "";
+    t += `\n*${g.n}* (${q}${u})\n` + r.map(x => `- ${x.kid.name} ${x.i.q}${x.i.u ? " " + x.i.u : ""}`).join("\n") + "\n";
+    r.forEach(x => tot += lineTotal(x.i));
+  }
+  return t + `\nAnggaran: ${rm(tot)}`;
+}
 function allView() {
   let tn = 0, tb = 0, tg = 0;
-  const cards = KIDS.map(k => {
-    const s = sum(k.id); tn += s.need; tb += s.baki; tg += s.got;
-    return `<div class="kcard" data-act="tab" data-tab="${k.id}"><b>${k.name}</b><small>${k.kelas}</small><div style="margin-top:6px;font-size:13px">${s.need} belum beli · ${rm(s.baki)}</div></div>`;
-  }).join("");
-  let h = `<div class="stats"><div class="stat"><small>Belum beli (semua)</small><b>${tn}</b></div><div class="stat"><small>Baki anggaran</small><b>${rm(tb)}</b></div></div><div class="stats">${cards}</div>`;
-  let list = "";
-  for (const k of KIDS) {
-    const need = live(k.id).filter(i => i.s === "need");
-    if (need.length) list += `<div class="kidhead"><span>${k.name} · ${k.kelas}</span><span>${rm(need.reduce((a, i) => a + lineTotal(i), 0))}</span></div>` + need.map(i => rowHTML(k.id, i, { act: "ptick", price: true, menu: true })).join("");
+  for (const k of KIDS) { const s = sum(k.id); tn += s.need; tb += s.baki; tg += s.got; }
+  let h = `<div class="stats"><div class="stat"><small>Belum beli (semua)</small><b>${tn}</b></div><div class="stat"><small>Baki anggaran</small><b>${rm(tb)}</b></div></div>`;
+  h += `<div class="seg"><button class="${view.gmode !== "anak" ? "on" : ""}" data-act="gmode" data-mode="barang">Ikut barang</button><button class="${view.gmode === "anak" ? "on" : ""}" data-act="gmode" data-mode="anak">Ikut anak</button></div>`;
+  if (!tn && !tg) return h + `<div class="empty">Tunggu anak-anak tanda senarai mereka.</div>`;
+  if (!tn) h += `<div class="empty">Semua dah dibeli.</div>`;
+  if (view.gmode === "anak") {
+    for (const k of KIDS) {
+      const need = live(k.id).filter(i => i.s === "need");
+      if (need.length) h += `<div class="kidhead"><span>${k.name} · ${k.kelas}</span><span>${rm(need.reduce((a, i) => a + lineTotal(i), 0))}</span></div>` + need.map(i => rowHTML(k.id, i, { act: "ptick", price: true, menu: true })).join("");
+    }
+  } else {
+    h += `<p class="hint">Tekan baris anak bila dah beli.</p>`;
+    for (const g of groupedNeeds()) {
+      const need = g.rows.filter(x => x.i.s === "need"), q = need.reduce((a, x) => a + x.i.q, 0), p = need.reduce((a, x) => a + lineTotal(x.i), 0);
+      const u = g.rows[0].i.u ? " " + esc(g.rows[0].i.u) : "";
+      h += `<div class="gp"><div class="gh"><div class="t">${esc(g.n)}<small>${q}${u} perlu dibeli · ${g.rows.length - need.length}/${g.rows.length} dah beli</small></div><div class="gp2">${p ? rm(p) : ""}</div></div>${g.rows.map(lineHTML).join("")}</div>`;
+    }
   }
-  h += list ? `<p class="hint">Senarai belum beli. Tekan item bila dah beli.</p>${list}` : `<div class="empty">Tiada barang yang perlu dibeli buat masa ni.${tg ? " Semua dah dibeli." : " Tunggu anak-anak tanda senarai mereka."}</div>`;
+  if (tn) h += `<button class="wabtn" data-act="wa"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.3 18.8L4 20z"/></svg>Kongsi ke WhatsApp</button>`;
   return h;
 }
 
@@ -414,6 +456,8 @@ document.addEventListener("click", e => {
     case "dodel": delCustom(kid, id); closeSheet(); toast("Item dipadam"); break;
     case "close": closeSheet(); break;
     case "tab": view.tab = t.dataset.tab; view.mode = "beli"; render(); window.scrollTo(0, 0); break;
+    case "gmode": view.gmode = t.dataset.mode; render(); break;
+    case "wa": { const tx = shareText(); if (!tx) { toast("Tiada barang untuk dikongsi"); return; } window.open("https://wa.me/?text=" + encodeURIComponent(tx), "_blank"); break; }
     case "mode": view.mode = t.dataset.mode; render(); break;
     case "login": login(); break;
     case "logout": signOut(auth); break;
