@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SiapSekolah 2027</title>
+<meta name="description" content="Senarai barang sekolah 2027 untuk keluarga — anak tanda, ibu bapa beli. Developed by FaridAssamani">
+<meta name="theme-color" content="#0F6E56">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SiapSekolah 2027">
+<meta property="og:description" content="Senarai barang sekolah 2027 — anak tanda, ibu bapa beli. Developed by FaridAssamani">
+<meta property="og:url" content="https://farawyadal.github.io/siapsekolah/">
+<meta property="og:image" content="https://farawyadal.github.io/siapsekolah/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--teal:#0F6E56;--teal-d:#085041;--teal-l:#E1F5EE;--amber:#BA7517;--green:#1D9E75;--bg:#F4F6F5;--card:#fff;--tx:#1b1f1d;--tx2:#5f6b66;--bd:#e2e7e4;--red:#A32D2D;--pur-l:#EEEDFE;--pur:#3C3489;--blu-l:#E6F1FB;--blu:#0C447C}
+@media (prefers-color-scheme:dark){:root{--bg:#121514;--card:#1c201e;--tx:#ecefed;--tx2:#9aa6a1;--bd:#2c322f;--teal-l:#0e2b23;--red:#F09595;--pur-l:#25224a;--pur:#CECBF6;--blu-l:#0f2740;--blu:#B5D4F4}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);font-size:15px}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 12px 24px}
+.banner{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:11px;background:var(--teal-d);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo svg{width:30px;height:30px}
+.btitle{flex:1;min-width:0}.btitle b{display:block;font-size:17px;font-weight:600}.btitle span{font-size:12px;opacity:.9;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{background:transparent;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:4px}
+.ibtn{background:transparent;border:0;color:#fff;padding:6px;cursor:pointer;display:flex}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chip{border:1px solid var(--bd);background:var(--card);border-radius:20px;padding:7px 14px;white-space:nowrap;cursor:pointer;font-size:14px}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.seg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:3px;margin:10px 0}
+.seg button{flex:1;border:0;background:transparent;padding:7px;border-radius:8px;cursor:pointer;font-size:14px}
+.seg button.on{background:var(--teal-l);color:var(--teal);font-weight:600}
+@media (prefers-color-scheme:dark){.seg button.on{color:#9FE1CB}}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+.stat small{color:var(--tx2);font-size:12px;display:block}.stat b{font-size:22px;font-weight:600}
+.bar{height:6px;background:var(--bd);border-radius:6px;overflow:hidden;margin:4px 0 2px}.bar i{display:block;height:100%;background:var(--green)}
+.cat{font-size:13px;color:var(--tx2);margin:16px 0 6px;font-weight:600}
+.it{display:flex;align-items:center;gap:10px;padding:11px 12px;background:var(--card);border:1px solid var(--bd);border-radius:10px;margin-bottom:6px;cursor:pointer;user-select:none}
+.bx{width:22px;height:22px;border-radius:6px;border:2px solid var(--bd);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff}
+.it.need .bx{background:var(--amber);border-color:var(--amber)}
+.it.got .bx{background:var(--green);border-color:var(--green)}
+.it.got .nm{text-decoration:line-through;color:var(--tx2)}
+.nm{flex:1;min-width:0}
+.pr{font-size:13px;color:var(--tx2);white-space:nowrap}
+.tg{display:inline-block;font-size:11px;padding:1px 6px;border-radius:6px;margin-left:6px;vertical-align:1px}
+.ta{background:var(--pur-l);color:var(--pur)}.tp{background:var(--blu-l);color:var(--blu)}
+.more{border:0;background:transparent;color:var(--tx2);padding:2px 4px;cursor:pointer;display:flex}
+.kidhead{font-size:13px;font-weight:600;margin:16px 0 6px;color:var(--teal);display:flex;justify-content:space-between}
+@media (prefers-color-scheme:dark){.kidhead{color:#5DCAA5}}
+.kcard{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;cursor:pointer}
+.kcard b{display:block}.kcard small{color:var(--tx2);font-size:12px}
+.add{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:16px}
+.add h4{margin:0 0 8px;font-size:14px}
+.row{display:flex;gap:6px}
+.row input{flex:1;min-width:0;border:1px solid var(--bd);background:var(--bg);border-radius:8px;padding:9px 10px}
+.row .rm{flex:0 0 80px}
+.pbtn{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:600;display:flex;align-items:center;justify-content:center}
+.gbtn{background:transparent;border:1px solid var(--bd);border-radius:8px;padding:9px 14px;cursor:pointer}
+.err{color:var(--red);font-size:13px;margin-top:6px}
+.empty{text-align:center;color:var(--tx2);padding:28px 10px;font-size:14px}
+.hint{font-size:13px;color:var(--tx2);margin:8px 0}
+.center{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:20px}
+.biglogo{width:84px;height:84px;border-radius:22px;background:var(--teal);display:flex;align-items:center;justify-content:center}
+.biglogo svg{width:62px;height:62px}
+.gsign{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:11px 20px;cursor:pointer;font-weight:600}
+.spin{width:42px;height:42px;border-radius:50%;border:5px solid var(--bd);border-top-color:var(--green);animation:r .8s linear infinite;margin:60px auto}
+@keyframes r{to{transform:rotate(360deg)}}
+.sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 4px;font-size:16px}.sheet p{margin:0 0 12px;color:var(--tx2);font-size:13px}
+.sbtn{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:12px 4px;cursor:pointer;border-top:1px solid var(--bd);text-align:left}
+.sbtn.dng{color:var(--red)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;max-width:90%;text-align:center}
+footer{text-align:center;font-size:11px;color:var(--tx2);padding:20px 0 calc(16px + env(safe-area-inset-bottom));line-height:1.7}
+.hidden{display:none!important}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<header class="banner">
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M24 15v-3.5a8 8 0 0 1 16 0V15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="13" y="15" width="38" height="40" rx="11" fill="#fff"/><path d="M13 28h38" stroke="#0F6E56" stroke-width="2.5"/><rect x="20" y="35" width="24" height="14" rx="4" fill="#0F6E56"/><rect x="29" y="33" width="6" height="5" rx="1.5" fill="#FAC775"/></svg></div>
+  <div class="btitle"><b>SiapSekolah 2027</b><span id="sub">Senarai barang sekolah</span></div>
+  <button class="hbtn hidden" id="installBtn"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Install</button>
+  <button class="ibtn hidden" id="outBtn" aria-label="Log keluar"><svg class="i" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg></button>
+</header>
+<main class="wrap" id="app"><div class="spin"></div></main>
+<footer>SiapSekolah . v1.0 . 20 Dis 2026 . ©2026<br>Developed by FaridAssamani</footer>
+<div id="sheetRoot"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { initializeFirestore, persistentLocalCache, doc, getDocFromServer, onSnapshot, setDoc, updateDoc, deleteField } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBFNVy_mSHFtARqhdrrwMsuhOy2Yz2uUEg",
+  authDomain: "siapsekolah.firebaseapp.com",
+  projectId: "siapsekolah",
+  storageBucket: "siapsekolah.firebasestorage.app",
+  messagingSenderId: "966521552029",
+  appId: "1:966521552029:web:18c059d1015db11f0ae874"
+};
+const fb = initializeApp(firebaseConfig);
+const auth = getAuth(fb);
+let db;
+try { db = initializeFirestore(fb, { localCache: persistentLocalCache() }); } catch (e) { db = initializeFirestore(fb, {}); }
+
+/* Akses ditentukan oleh rules Firestore (bukan dalam kod ini). */
+const KIDS = [
+  { id: "ziqry", name: "Ziqry", kelas: "Tingkatan 4", lvl: "M" },
+  { id: "iman", name: "Iman", kelas: "Tingkatan 3", lvl: "M" },
+  { id: "raniya", name: "Raniya", kelas: "Tahun 6", lvl: "R" },
+  { id: "aali", name: "Aali", kelas: "Tahun 2", lvl: "R" }
+];
+const CATS = ["Pakaian", "Alat tulis", "Fail & sampul", "Lain-lain", "Tambahan"];
+const LIST = {
+  M: [
+    ["m01","Pakaian","Baju sekolah (3 helai)",90],["m02","Pakaian","Seluar/kain sekolah (2)",70],["m03","Pakaian","Kasut sekolah",35],["m04","Pakaian","Stokin (3 pasang)",15],["m05","Pakaian","Tali leher",10],["m06","Pakaian","Lencana",5],["m07","Pakaian","Tali pinggang",12],["m08","Pakaian","Tudung/songkok",20],["m09","Pakaian","Baju kokurikulum/beruniform",60],["m10","Pakaian","Baju sukan",30],["m11","Pakaian","Baju rumah sukan",25],
+    ["m20","Alat tulis","Pen",10],["m21","Alat tulis","Pensel mekanikal & isi",10],["m22","Alat tulis","Pemadam",3],["m23","Alat tulis","Correction tape",5],["m24","Alat tulis","Pembaris 30cm",3],["m25","Alat tulis","Set geometri",12],["m26","Alat tulis","Kalkulator saintifik",60],["m27","Alat tulis","Highlighter (set)",8],["m28","Alat tulis","Kotak pensel",15],
+    ["m40","Fail & sampul","Fail & plastik dokumen",15],["m41","Fail & sampul","Sampul buku plastik",10],["m42","Fail & sampul","Label nama",5],
+    ["m60","Lain-lain","Beg sekolah",80],["m61","Lain-lain","Botol air",20],["m62","Lain-lain","Bekas makanan",15],["m63","Lain-lain","Jam tangan",30]
+  ],
+  R: [
+    ["r01","Pakaian","Baju sekolah (3 helai)",75],["r02","Pakaian","Seluar/kain sekolah (2)",55],["r03","Pakaian","Kasut sekolah",30],["r04","Pakaian","Stokin (3 pasang)",12],["r05","Pakaian","Tali leher",8],["r06","Pakaian","Lencana",5],["r07","Pakaian","Songkok/tudung",20],["r08","Pakaian","Baju sukan",25],["r09","Pakaian","Baju rumah sukan",20],["r10","Pakaian","Baju pengakap/PBSM",50],
+    ["r20","Alat tulis","Pensel 2B (1 kotak)",8],["r21","Alat tulis","Pemadam",2],["r22","Alat tulis","Pengasah",3],["r23","Alat tulis","Pembaris 15cm",2],["r24","Alat tulis","Pensel warna/krayon",12],["r25","Alat tulis","Gunting",4],["r26","Alat tulis","Gam",3],["r27","Alat tulis","Kotak pensel",12],
+    ["r40","Fail & sampul","Sampul buku plastik",10],["r41","Fail & sampul","Label nama",5],
+    ["r60","Lain-lain","Beg sekolah",60],["r61","Lain-lain","Botol air",15],["r62","Lain-lain","Bekas makanan",12]
+  ]
+};
+
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const rm = n => "RM" + (Math.round((+n || 0) * 100) / 100).toLocaleString("ms-MY", { maximumFractionDigits: 2 });
+const IC = {
+  check: '<svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px;stroke-width:3"><path d="M5 12l5 5L20 7"/></svg>',
+  dots: '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>',
+  trash: '<svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  edit: '<svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>',
+  undo: '<svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',
+  plus: '<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'
+};
+
+let me = null;              // {role:'parent'} | {role:'kid', kid}
+const data = {};
+const loaded = new Set();
+let unsubs = [];
+let view = { tab: "semua", mode: "beli" };
+
+function toast(msg) {
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2400);
+}
+const ref = kid => doc(db, "lists", kid);
+const kidOf = id => KIDS.find(k => k.id === id);
+const findItem = (kid, id) => itemsOf(kid).find(x => x.id === id);
+
+function itemsOf(kid) {
+  const k = kidOf(kid), d = data[kid] || {}, st = d.status || {}, pr = d.price || {}, cu = d.custom || {};
+  const base = LIST[k.lvl].map(([id, c, n, p]) => ({ id, c, n, p: pr[id] ?? p, s: st[id] || "", by: "" }));
+  const extra = Object.entries(cu).sort((a, b) => (a[1].t || 0) - (b[1].t || 0))
+    .map(([id, x]) => ({ id, c: "Tambahan", n: x.n, p: pr[id] ?? x.p ?? 0, s: st[id] || "", by: x.by }));
+  return base.concat(extra);
+}
+function sum(kid) {
+  const its = itemsOf(kid).filter(i => i.s);
+  const need = its.filter(i => i.s === "need");
+  return { all: its.length, got: its.length - need.length, need: need.length, baki: need.reduce((a, i) => a + (+i.p || 0), 0), total: its.reduce((a, i) => a + (+i.p || 0), 0) };
+}
+
+async function write(kid, fn) {
+  try { await fn(ref(kid)); } catch (e) { console.error(e); toast("Gagal simpan. Semak internet dan cuba lagi."); }
+}
+const setStatus = (kid, id, v) => write(kid, r => v ? setDoc(r, { status: { [id]: v } }, { merge: true }) : updateDoc(r, { ["status." + id]: deleteField() }));
+const setPrice = (kid, id, p) => write(kid, r => setDoc(r, { price: { [id]: p } }, { merge: true }));
+const addCustom = (kid, n, p, by) => {
+  const id = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  return write(kid, r => setDoc(r, { custom: { [id]: { n, p, by, t: Date.now() } }, status: { [id]: "need" } }, { merge: true }));
+};
+const delCustom = (kid, id) => write(kid, r => updateDoc(r, { ["custom." + id]: deleteField(), ["status." + id]: deleteField(), ["price." + id]: deleteField() }));
+
+/* ---------- paparan ---------- */
+function rowHTML(kid, i, o) {
+  const tag = i.by === "a" ? '<span class="tg ta">Cadangan anak</span>' : i.by === "p" ? '<span class="tg tp">Ibu bapa</span>' : "";
+  let right = "";
+  if (o.price) right += `<span class="pr">${i.p ? rm(i.p) : "-"}</span>`;
+  if (o.gotLabel && i.s === "got") right += `<span class="pr" style="color:var(--green)">Dah beli</span>`;
+  if (o.menu) right += `<button class="more" data-act="menu" data-kid="${kid}" data-id="${i.id}" aria-label="Pilihan">${IC.dots}</button>`;
+  if (o.kidDel && i.by === "a" && i.s !== "got") right += `<button class="more" data-act="kdel" data-kid="${kid}" data-id="${i.id}" aria-label="Padam">${IC.trash}</button>`;
+  return `<div class="it ${i.s}" data-act="${o.act}" data-kid="${kid}" data-id="${i.id}"><div class="bx">${i.s ? IC.check : ""}</div><div class="nm">${esc(i.n)}${tag}</div>${right}</div>`;
+}
+function grouped(kid, list, o) {
+  let h = "";
+  for (const c of CATS) {
+    const g = list.filter(i => i.c === c);
+    if (g.length) h += `<div class="cat">${c}</div>` + g.map(i => rowHTML(kid, i, o)).join("");
+  }
+  return h;
+}
+
+function render() {
+  if (!me) return;
+  const need = me.role === "kid" ? [me.kid] : KIDS.map(k => k.id);
+  if (!need.every(k => loaded.has(k))) { app.innerHTML = '<div class="spin"></div>'; return; }
+  const y = window.scrollY;
+  const keep = $("#addName")?.value || "", keepRm = $("#addRm")?.value || "";
+  app.innerHTML = me.role === "kid" ? kidView(me.kid) : parentView();
+  if ($("#addName")) $("#addName").value = keep;
+  if ($("#addRm")) $("#addRm").value = keepRm;
+  window.scrollTo(0, y);
+}
+
+function kidView(kid) {
+  const k = kidOf(kid), s = sum(kid), its = itemsOf(kid);
+  const pct = s.all ? Math.round(s.got / s.all * 100) : 0;
+  return `
+  <div class="stats">
+    <div class="stat"><small>Perlu beli</small><b>${s.need}</b></div>
+    <div class="stat"><small>Dah dibeli</small><b>${s.got}</b><div class="bar"><i style="width:${pct}%"></i></div></div>
+  </div>
+  <p class="hint">Tekan barang yang <b>perlu dibeli</b> untuk ${esc(k.kelas)}. Tekan sekali lagi untuk batal.</p>
+  ${grouped(kid, its, { act: "ktick", gotLabel: true, kidDel: true })}
+  <div class="add">
+    <h4>Cadang barang lain</h4>
+    <div class="row"><input id="addName" placeholder="Nama barang" maxlength="60"><button class="pbtn" data-act="kadd" data-kid="${kid}" aria-label="Tambah">${IC.plus}</button></div>
+    <div class="err" id="addErr"></div>
+  </div>`;
+}
+
+function parentView() {
+  const chips = `<div class="chips"><button class="chip ${view.tab === "semua" ? "on" : ""}" data-act="tab" data-tab="semua">Semua</button>${KIDS.map(k => `<button class="chip ${view.tab === k.id ? "on" : ""}" data-act="tab" data-tab="${k.id}">${k.name}</button>`).join("")}</div>`;
+  return chips + (view.tab === "semua" ? allView() : parentKidView(view.tab));
+}
+
+function allView() {
+  let tn = 0, tb = 0, tg = 0;
+  const cards = KIDS.map(k => {
+    const s = sum(k.id); tn += s.need; tb += s.baki; tg += s.got;
+    return `<div class="kcard" data-act="tab" data-tab="${k.id}"><b>${k.name}</b><small>${k.kelas}</small><div style="margin-top:6px;font-size:13px">${s.need} belum beli · ${rm(s.baki)}</div></div>`;
+  }).join("");
+  let h = `<div class="stats"><div class="stat"><small>Belum beli (semua)</small><b>${tn}</b></div><div class="stat"><small>Baki anggaran</small><b>${rm(tb)}</b></div></div><div class="stats">${cards}</div>`;
+  let list = "";
+  for (const k of KIDS) {
+    const need = itemsOf(k.id).filter(i => i.s === "need");
+    if (need.length) list += `<div class="kidhead"><span>${k.name} · ${k.kelas}</span><span>${rm(need.reduce((a, i) => a + (+i.p || 0), 0))}</span></div>` + need.map(i => rowHTML(k.id, i, { act: "ptick", price: true, menu: true })).join("");
+  }
+  h += list ? `<p class="hint">Senarai belum beli. Tekan item bila dah beli.</p>${list}` : `<div class="empty">Tiada barang yang perlu dibeli buat masa ni.${tg ? " Semua dah dibeli." : " Tunggu anak-anak tanda senarai mereka."}</div>`;
+  return h;
+}
+
+function parentKidView(kid) {
+  const k = kidOf(kid), s = sum(kid), its = itemsOf(kid);
+  let h = `<div class="stats"><div class="stat"><small>Belum beli</small><b>${s.need} / ${s.all}</b></div><div class="stat"><small>Baki anggaran</small><b>${rm(s.baki)}</b><small>Jumlah ${rm(s.total)}</small></div></div>`;
+  h += `<div class="seg"><button class="${view.mode === "beli" ? "on" : ""}" data-act="mode" data-mode="beli">Senarai beli</button><button class="${view.mode === "penuh" ? "on" : ""}" data-act="mode" data-mode="penuh">Senarai penuh</button></div>`;
+  if (view.mode === "beli") {
+    const sel = its.filter(i => i.s);
+    h += sel.length ? `<p class="hint">Tekan item bila dah beli.</p>` + grouped(kid, sel, { act: "ptick", price: true, menu: true }) : `<div class="empty">${k.name} belum tanda apa-apa lagi.</div>`;
+  } else {
+    h += `<p class="hint">Tanda bagi pihak ${k.name}. Tekan untuk masuk atau keluarkan dari senarai beli.</p>` + grouped(kid, its, { act: "pfull", price: true, menu: true });
+  }
+  h += `<div class="add"><h4>Tambah barang untuk ${k.name}</h4>
+    <div class="row"><input id="addName" placeholder="Nama barang" maxlength="60"><input id="addRm" class="rm" type="number" inputmode="decimal" min="0" step="0.1" placeholder="RM"><button class="pbtn" data-act="padd" data-kid="${kid}" aria-label="Tambah">${IC.plus}</button></div>
+    <div class="err" id="addErr"></div></div>`;
+  return h;
+}
+
+/* ---------- bottom sheet ---------- */
+function closeSheet() { $("#sheetRoot").innerHTML = ""; }
+function sheet(title, sub, body) {
+  $("#sheetRoot").innerHTML = `<div class="sheetbg" id="sheetBg"><div class="sheet"><h3>${title}</h3>${sub ? `<p>${sub}</p>` : ""}<div id="sheetBody">${body}</div></div></div>`;
+  $("#sheetBg").addEventListener("click", e => { if (e.target.id === "sheetBg") closeSheet(); });
+}
+function openMenu(kid, id) {
+  const i = findItem(kid, id); if (!i) return;
+  sheet(esc(i.n), `${esc(kidOf(kid).name)} · ${i.p ? rm(i.p) : "Tiada harga"}`,
+    `<button class="sbtn" data-act="editp" data-kid="${kid}" data-id="${id}">${IC.edit} Ubah harga</button>
+     ${i.s ? `<button class="sbtn" data-act="unlist" data-kid="${kid}" data-id="${id}">${IC.undo} Keluarkan dari senarai beli</button>` : ""}
+     ${id.startsWith("c") ? `<button class="sbtn dng" data-act="askdel" data-kid="${kid}" data-id="${id}">${IC.trash} Padam item ini</button>` : ""}
+     <button class="sbtn" data-act="close">Tutup</button>`);
+}
+function showPrice(kid, id) {
+  const i = findItem(kid, id);
+  $("#sheetBody").innerHTML = `<div class="row" style="margin:6px 0 4px"><input id="newRm" type="number" inputmode="decimal" min="0" step="0.1" value="${i.p || ""}" placeholder="RM"><button class="pbtn" data-act="savep" data-kid="${kid}" data-id="${id}">Simpan</button></div><div class="err" id="pErr"></div><button class="sbtn" data-act="close" style="margin-top:8px">Batal</button>`;
+  setTimeout(() => $("#newRm")?.focus(), 50);
+}
+function askDel(kid, id) {
+  const i = findItem(kid, id);
+  const body = `<p style="color:var(--red);font-size:14px;margin:4px 0 12px">Pasti nak padam "${esc(i.n)}"? Item ini akan hilang dari senarai ${esc(kidOf(kid).name)}.</p>
+    <div class="row"><button class="gbtn" style="flex:1" data-act="close">Batal</button><button class="pbtn" style="flex:1;background:#A32D2D" data-act="dodel" data-kid="${kid}" data-id="${id}">Ya, padam</button></div>`;
+  if ($("#sheetBody")) $("#sheetBody").innerHTML = body; else sheet(esc(i.n), "", body);
+}
+
+/* ---------- tindakan ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-act]");
+  if (!t) return;
+  const { act, kid, id } = t.dataset;
+  if (act === "menu" || act === "kdel") e.stopPropagation();
+  switch (act) {
+    case "ktick": {
+      const i = findItem(kid, id); if (!i) return;
+      if (i.s === "got") { toast("Barang ni dah dibeli."); return; }
+      setStatus(kid, id, i.s ? null : "need"); break;
+    }
+    case "kdel": askDel(kid, id); break;
+    case "kadd": {
+      const n = $("#addName").value.trim();
+      if (!n) { $("#addErr").textContent = "Tulis nama barang dulu"; return; }
+      $("#addName").value = ""; addCustom(kid, n, 0, "a"); toast("Cadangan dihantar"); break;
+    }
+    case "ptick": {
+      const i = findItem(kid, id); if (!i) return;
+      setStatus(kid, id, i.s === "got" ? "need" : "got"); break;
+    }
+    case "pfull": {
+      const i = findItem(kid, id); if (!i) return;
+      setStatus(kid, id, i.s ? null : "need"); break;
+    }
+    case "padd": {
+      const n = $("#addName").value.trim(), p = parseFloat($("#addRm").value);
+      if (!n) { $("#addErr").textContent = "Tulis nama barang dulu"; return; }
+      if ($("#addRm").value && (isNaN(p) || p < 0)) { $("#addErr").textContent = "Harga tak betul"; return; }
+      $("#addName").value = ""; $("#addRm").value = "";
+      addCustom(kid, n, isNaN(p) ? 0 : Math.round(p * 100) / 100, "p"); toast("Barang ditambah"); break;
+    }
+    case "menu": openMenu(kid, id); break;
+    case "editp": showPrice(kid, id); break;
+    case "savep": {
+      const v = parseFloat($("#newRm").value);
+      if (isNaN(v) || v < 0) { $("#pErr").textContent = "Masukkan harga yang betul"; return; }
+      setPrice(kid, id, Math.round(v * 100) / 100); closeSheet(); toast("Harga dikemas kini"); break;
+    }
+    case "unlist": setStatus(kid, id, null); closeSheet(); break;
+    case "askdel": askDel(kid, id); break;
+    case "dodel": delCustom(kid, id); closeSheet(); toast("Item dipadam"); break;
+    case "close": closeSheet(); break;
+    case "tab": view.tab = t.dataset.tab; view.mode = "beli"; render(); window.scrollTo(0, 0); break;
+    case "mode": view.mode = t.dataset.mode; render(); break;
+    case "login": login(); break;
+    case "logout": signOut(auth); break;
+  }
+});
+document.addEventListener("input", e => {
+  if (e.target.id === "addName" || e.target.id === "addRm") { const er = $("#addErr"); if (er) er.textContent = ""; }
+  if (e.target.id === "newRm") { const er = $("#pErr"); if (er) er.textContent = ""; }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.target.id === "addName" || e.target.id === "addRm")) document.querySelector('[data-act="kadd"],[data-act="padd"]')?.click();
+  if (e.key === "Enter" && e.target.id === "newRm") document.querySelector('[data-act="savep"]')?.click();
+});
+
+/* ---------- log masuk ---------- */
+async function login() {
+  const p = new GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
+  try { await signInWithPopup(auth, p); }
+  catch (e) {
+    if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") signInWithRedirect(auth, p);
+    else if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") toast("Log masuk gagal: " + e.code);
+  }
+}
+$("#outBtn").onclick = () => signOut(auth);
+
+const LOGO = document.querySelector(".logo").innerHTML;
+function loginScreen() {
+  $("#sub").textContent = "Senarai barang sekolah";
+  app.innerHTML = `<div class="center"><div class="biglogo">${LOGO}</div><h2 style="margin:0">SiapSekolah 2027</h2><p class="hint" style="margin:0">Log masuk dengan Gmail keluarga untuk mula.</p>
+  <button class="gsign" data-act="login"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Log masuk dengan Google</button></div>`;
+}
+
+/* Kenal pasti peranan: cuba baca senarai setiap anak. Rules Firestore yang tentukan. */
+async function detectRole() {
+  const ok = [];
+  await Promise.all(KIDS.map(async k => {
+    try { await getDocFromServer(ref(k.id)); ok.push(k.id); }
+    catch (e) { if (e.code !== "permission-denied") throw e; }
+  }));
+  if (ok.length === KIDS.length) return { role: "parent" };
+  if (ok.length === 1) return { role: "kid", kid: ok[0] };
+  return null;
+}
+
+onAuthStateChanged(auth, async user => {
+  unsubs.forEach(u => u()); unsubs = []; loaded.clear(); me = null;
+  $("#outBtn").classList.toggle("hidden", !user);
+  if (!user) return loginScreen();
+  app.innerHTML = '<div class="spin"></div>';
+  let r;
+  try { r = await detectRole(); }
+  catch (e) {
+    app.innerHTML = `<div class="center"><p class="hint">Tak dapat sambung ke server. Semak internet.</p><button class="gbtn" onclick="location.reload()">Cuba lagi</button></div>`; return;
+  }
+  if (!r) {
+    $("#sub").textContent = "Akses ditolak";
+    app.innerHTML = `<div class="center"><h3 style="margin:0">Gmail ini tiada akses</h3><p class="hint">${esc(user.email)} tidak berdaftar dalam SiapSekolah.</p><button class="gbtn" data-act="logout">Log keluar</button></div>`;
+    return;
+  }
+  me = r;
+  if (me.role === "parent") $("#sub").textContent = "Ibu bapa · " + (user.displayName || "").split(" ")[0];
+  else { const k = kidOf(me.kid); $("#sub").textContent = "Hi " + k.name + " · " + k.kelas; }
+  const ids = me.role === "kid" ? [me.kid] : KIDS.map(k => k.id);
+  for (const k of ids) {
+    unsubs.push(onSnapshot(ref(k), snap => { data[k] = snap.data() || {}; loaded.add(k); render(); },
+      err => { console.error(err); toast("Tak dapat baca data: " + err.code); }));
+  }
+});
+
+/* ---------- install ---------- */
+let deferred = null;
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; if (!standalone) $("#installBtn").classList.remove("hidden"); });
+if (ios && !standalone) $("#installBtn").classList.remove("hidden");
+$("#installBtn").onclick = async () => {
+  if (deferred) { deferred.prompt(); const r = await deferred.userChoice; if (r.outcome === "accepted") $("#installBtn").classList.add("hidden"); deferred = null; }
+  else if (ios) toast("Tekan butang Share, kemudian 'Add to Home Screen'");
+  else toast("Buka menu browser (⋮) dan pilih 'Install app'");
+};
+window.addEventListener("appinstalled", () => $("#installBtn").classList.add("hidden"));
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
